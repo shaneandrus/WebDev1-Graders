@@ -1,0 +1,358 @@
+{
+  "atomic_components": [
+    {
+      "name": "URLFetchTestNode",
+      "display_name": "🌐 URL Fetch",
+      "description": "Fetches URL content and makes it available",
+      "icon": "🌐",
+      "color": "#E8F4FD",
+      "default_properties": {
+        "url": "https://example.com",
+        "max_score": 0.0
+      }
+    },
+    {
+      "name": "DOCTYPETestNode",
+      "display_name": "📋 DOCTYPE Test",
+      "description": "Validates HTML5 DOCTYPE declaration",
+      "icon": "📋",
+      "color": "#FFF2E8",
+      "default_properties": {
+        "max_score": 2.0
+      }
+    },
+    {
+      "name": "SingleTagExistsTestNode",
+      "display_name": "�️ Single Tag Exists Test",
+      "description": "Validates existence of exactly one HTML tag type",
+      "icon": "�️",
+      "color": "#E8F8E8",
+      "default_properties": {
+        "tag_name": "html",
+        "max_score": 3.0
+      }
+    },
+    {
+      "name": "ElementCountTestNode",
+      "display_name": "🔢 Element Count Test",
+      "description": "Validates element count (minimum or maximum)",
+      "icon": "🔢",
+      "color": "#F8E8F8",
+      "default_properties": {
+        "tag_name": "h1",
+        "count_type": "minimum",
+        "count_value": 1,
+        "attributes": {},
+        "max_score": 4.0
+      }
+    },
+    {
+      "name": "AttributeExistsTestNode",
+      "display_name": "🏷️ Attribute Exists Test",
+      "description": "Validates that an attribute exists on elements",
+      "icon": "🏷️",
+      "color": "#E8FFE8",
+      "default_properties": {
+        "tag_name": "img",
+        "attribute_name": "alt",
+        "max_score": 3.0
+      }
+    },
+    {
+      "name": "AttributeValueTestNode",
+      "display_name": "🎯 Attribute Value Test",
+      "description": "Validates attribute has specific value",
+      "icon": "🎯",
+      "color": "#FFE8E8",
+      "default_properties": {
+        "tag_name": "a",
+        "attribute_name": "target",
+        "expected_value": "_blank",
+        "max_score": 3.0
+      }
+    },
+    {
+      "name": "AttributePatternTestNode",
+      "display_name": "🔍 Attribute Pattern Test",
+      "description": "Validates attribute matches regex pattern",
+      "icon": "🔍",
+      "color": "#FFFACD",
+      "default_properties": {
+        "tag_name": "img",
+        "attribute_name": "src",
+        "pattern": ".*\\.(jpg|png|gif)$",
+        "max_score": 3.0
+      }
+    },
+    {
+      "name": "WordCountTestNode",
+      "display_name": "📝 Word Count Test",
+      "description": "Validates minimum word count in elements",
+      "icon": "📝",
+      "color": "#F0F8FF",
+      "default_properties": {
+        "tag_name": "p",
+        "min_words": 5,
+        "max_score": 5.0
+      }
+    },
+    {
+      "name": "CharacterCountTestNode",
+      "display_name": "📏 Character Count Test",
+      "description": "Validates minimum character count in elements",
+      "icon": "📏",
+      "color": "#F8F8FF",
+      "default_properties": {
+        "tag_name": "p",
+        "min_chars": 25,
+        "max_score": 5.0
+      }
+    },
+    {
+      "name": "TableRowCountTestNode",
+      "display_name": "📊 Table Row Count Test",
+      "description": "Validates table has minimum number of rows",
+      "icon": "📊",
+      "color": "#FFE4E1",
+      "default_properties": {
+        "min_rows": 1,
+        "table_index": 0,
+        "max_score": 5.0
+      }
+    },
+    {
+      "name": "TableColumnCountTestNode",
+      "display_name": "📋 Table Column Count Test",
+      "description": "Validates table has minimum number of columns",
+      "icon": "📋",
+      "color": "#E0FFFF",
+      "default_properties": {
+        "min_cols": 1,
+        "table_index": 0,
+        "max_score": 5.0
+      }
+    },
+    {
+      "name": "TableHeaderTestNode",
+      "display_name": "🏆 Table Header Test",
+      "description": "Validates table has header cells (th)",
+      "icon": "🏆",
+      "color": "#F0FFF0",
+      "default_properties": {
+        "table_index": 0,
+        "max_score": 5.0
+      }
+    },
+    {
+      "name": "LinkTypeTestNode",
+      "display_name": "🔗 Link Type Test",
+      "description": "Validates link type (internal or external)",
+      "icon": "🔗",
+      "color": "#FFEFD5",
+      "default_properties": {
+        "link_type": "external",
+        "min_count": 1,
+        "max_score": 5.0
+      }
+    },
+    {
+      "name": "LinkTargetTestNode",
+      "display_name": "🎯 Link Target Test",
+      "description": "Validates link target attribute",
+      "icon": "🎯",
+      "color": "#E6E6FA",
+      "default_properties": {
+        "target_value": "_blank",
+        "min_count": 1,
+        "max_score": 3.0
+      }
+    },
+    {
+      "name": "InlineStyleTestNode",
+      "display_name": "🎨 Inline Style Test",
+      "description": "Validates inline styles on elements",
+      "icon": "🎨",
+      "color": "#FFF0F5",
+      "default_properties": {
+        "tag_name": null,
+        "style_property": null,
+        "min_count": 1,
+        "max_score": 3.0
+      }
+    },
+    {
+      "name": "InternalStyleTestNode",
+      "display_name": "📄 Internal Style Test",
+      "description": "Validates internal stylesheets",
+      "icon": "📄",
+      "color": "#F5FFFA",
+      "default_properties": {
+        "min_count": 1,
+        "max_score": 3.0
+      }
+    }
+  ],
+  "composite_templates": [
+    {
+      "name": "Basic HTML Structure Suite",
+      "description": "Fundamental HTML document structure validation",
+      "icon": "🏗️",
+      "color": "#F8F8FF",
+      "children": [
+        "URLFetchTestNode",
+        "DOCTYPETestNode",
+        "SingleTagExistsTestNode",
+        "SingleTagExistsTestNode",
+        "SingleTagExistsTestNode"
+      ],
+      "aggregation_strategy": "weighted_average"
+    },
+    {
+      "name": "Content Element Validation Suite",
+      "description": "Common content element validation",
+      "icon": "📝",
+      "color": "#F0F8F0",
+      "children": [
+        "SingleTagExistsTestNode",
+        "SingleTagExistsTestNode",
+        "SingleTagExistsTestNode",
+        "ElementCountTestNode",
+        "WordCountTestNode"
+      ],
+      "aggregation_strategy": "weighted_average"
+    },
+    {
+      "name": "Image Validation Suite",
+      "description": "Comprehensive image element validation",
+      "icon": "�️",
+      "color": "#FFE4E1",
+      "children": [
+        "SingleTagExistsTestNode",
+        "AttributeExistsTestNode",
+        "AttributePatternTestNode",
+        "ElementCountTestNode"
+      ],
+      "aggregation_strategy": "weighted_average"
+    },
+    {
+      "name": "List Validation Suite",
+      "description": "Ordered and unordered list validation",
+      "icon": "📋",
+      "color": "#E8FFE8",
+      "children": [
+        "SingleTagExistsTestNode",
+        "SingleTagExistsTestNode",
+        "ElementCountTestNode",
+        "ElementCountTestNode"
+      ],
+      "aggregation_strategy": "weighted_average"
+    },
+    {
+      "name": "Table Structure Suite",
+      "description": "Complete table structure validation",
+      "icon": "�",
+      "color": "#F0FFF0",
+      "children": [
+        "SingleTagExistsTestNode",
+        "TableRowCountTestNode",
+        "TableColumnCountTestNode",
+        "TableHeaderTestNode",
+        "InlineStyleTestNode"
+      ],
+      "aggregation_strategy": "weighted_average"
+    },
+    {
+      "name": "Link Validation Suite",
+      "description": "Internal and external link validation",
+      "icon": "🔗",
+      "color": "#FFFACD",
+      "children": [
+        "LinkTypeTestNode",
+        "LinkTypeTestNode",
+        "LinkTargetTestNode",
+        "AttributeExistsTestNode"
+      ],
+      "aggregation_strategy": "weighted_average"
+    },
+    {
+      "name": "Style Validation Suite",
+      "description": "CSS styling validation (inline and internal)",
+      "icon": "�",
+      "color": "#F0F8FF",
+      "children": [
+        "InlineStyleTestNode",
+        "InternalStyleTestNode",
+        "AttributePatternTestNode",
+        "ElementCountTestNode"
+      ],
+      "aggregation_strategy": "weighted_average"
+    },
+    {
+      "name": "Heading Structure Suite",
+      "description": "Hierarchical heading validation",
+      "icon": "📑",
+      "color": "#FFF8DC",
+      "children": [
+        "SingleTagExistsTestNode",
+        "SingleTagExistsTestNode",
+        "SingleTagExistsTestNode",
+        "ElementCountTestNode",
+        "InlineStyleTestNode"
+      ],
+      "aggregation_strategy": "weighted_average"
+    },
+    {
+      "name": "Form Validation Suite",
+      "description": "HTML form element validation",
+      "icon": "📝",
+      "color": "#F5F5DC",
+      "children": [
+        "SingleTagExistsTestNode",
+        "AttributeExistsTestNode",
+        "AttributeValueTestNode",
+        "ElementCountTestNode"
+      ],
+      "aggregation_strategy": "weighted_average"
+    },
+    {
+      "name": "Navigation Validation Suite",
+      "description": "Website navigation structure validation",
+      "icon": "🧭",
+      "color": "#E0FFFF",
+      "children": [
+        "SingleTagExistsTestNode",
+        "LinkTypeTestNode",
+        "AttributeExistsTestNode",
+        "ElementCountTestNode"
+      ],
+      "aggregation_strategy": "weighted_average"
+    },
+    {
+      "name": "Media Content Suite",
+      "description": "Images, videos, and media validation",
+      "icon": "�",
+      "color": "#FFE4B5",
+      "children": [
+        "SingleTagExistsTestNode",
+        "SingleTagExistsTestNode",
+        "AttributeExistsTestNode",
+        "AttributePatternTestNode",
+        "ElementCountTestNode"
+      ],
+      "aggregation_strategy": "weighted_average"
+    },
+    {
+      "name": "Accessibility Validation Suite",
+      "description": "Web accessibility compliance validation",
+      "icon": "♿",
+      "color": "#E6E6FA",
+      "children": [
+        "AttributeExistsTestNode",
+        "AttributeExistsTestNode",
+        "AttributeValueTestNode",
+        "SingleTagExistsTestNode"
+      ],
+      "aggregation_strategy": "weighted_average"
+    }
+  ]
+}

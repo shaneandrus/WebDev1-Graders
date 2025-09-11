@@ -1,0 +1,149 @@
+{
+  "name": "Comprehensive WebDev Test Suite",
+  "description": "Complete test suite demonstrating all hierarchical testing features",
+  "version": "1.0",
+  "author": "Hierarchical Testing System",
+  "created_date": "2025-08-15T23:14:37.513048",
+  "modified_date": "2025-08-15T23:14:37.513048",
+  "metadata": {},
+  "root_nodes": [
+    "d57967df-4ce1-4428-af32-c029e23266bc"
+  ],
+  "nodes": {
+    "b00c31da-e13c-4182-a0c6-6a74b3bf6808": {
+      "node_id": "b00c31da-e13c-4182-a0c6-6a74b3bf6808",
+      "node_type": "HTMLValidationTestNode",
+      "name": "HTML Structure Validation",
+      "description": "Validate basic HTML document structure",
+      "weight": 1.0,
+      "max_score": 5.0,
+      "pass_threshold": 70.0,
+      "tags": [],
+      "metadata": {},
+      "dependencies": [],
+      "required_tags": [
+        "html",
+        "head",
+        "body",
+        "title"
+      ],
+      "forbidden_tags": [
+        "font",
+        "center"
+      ],
+      "required_attributes": {}
+    },
+    "ae1bcf3d-a5fb-45d2-8d23-f946cf21b7e7": {
+      "node_id": "ae1bcf3d-a5fb-45d2-8d23-f946cf21b7e7",
+      "node_type": "RegexTestNode",
+      "name": "CSS Styling Check",
+      "description": "Check for CSS styling presence",
+      "weight": 1.0,
+      "max_score": 10.0,
+      "pass_threshold": 70.0,
+      "tags": [],
+      "metadata": {},
+      "dependencies": [],
+      "pattern": "(style\\s*=|<style>|\\.css)",
+      "content_key": "html_content",
+      "match_required": true,
+      "min_matches": 1
+    },
+    "ec6ddda5-855c-4c3f-9c8c-e36059e0945a": {
+      "node_id": "ec6ddda5-855c-4c3f-9c8c-e36059e0945a",
+      "node_type": "RegexTestNode",
+      "name": "Heading Structure",
+      "description": "Validate proper heading tag usage",
+      "weight": 1.0,
+      "max_score": 5.0,
+      "pass_threshold": 70.0,
+      "tags": [],
+      "metadata": {},
+      "dependencies": [],
+      "pattern": "<h[1-6][^>]*>.*?</h[1-6]>",
+      "content_key": "html_content",
+      "match_required": true,
+      "min_matches": 1
+    },
+    "422033c2-57dd-434a-9d40-ea3286e4c9e6": {
+      "node_id": "422033c2-57dd-434a-9d40-ea3286e4c9e6",
+      "node_type": "WebContentTestNode",
+      "name": "Web Content Fetch",
+      "description": "Fetch and validate web content accessibility",
+      "weight": 1.0,
+      "max_score": 5.0,
+      "pass_threshold": 70.0,
+      "tags": [],
+      "metadata": {},
+      "dependencies": [],
+      "url": null
+    },
+    "a107847c-5e37-4281-ad86-dcf5db3b83c4": {
+      "node_id": "a107847c-5e37-4281-ad86-dcf5db3b83c4",
+      "node_type": "CompositeTestNode",
+      "name": "HTML Quality Tests",
+      "description": "Comprehensive HTML validation",
+      "weight": 0.6,
+      "max_score": 100.0,
+      "pass_threshold": 70.0,
+      "tags": [],
+      "metadata": {},
+      "dependencies": [],
+      "aggregation_strategy": "weighted_average",
+      "children": [
+        "b00c31da-e13c-4182-a0c6-6a74b3bf6808",
+        "ec6ddda5-855c-4c3f-9c8c-e36059e0945a"
+      ]
+    },
+    "3c833644-70e1-470b-87c0-8d0fd5826a2b": {
+      "node_id": "3c833644-70e1-470b-87c0-8d0fd5826a2b",
+      "node_type": "CompositeTestNode",
+      "name": "Styling Tests",
+      "description": "CSS and visual styling validation",
+      "weight": 0.4,
+      "max_score": 100.0,
+      "pass_threshold": 70.0,
+      "tags": [],
+      "metadata": {},
+      "dependencies": [],
+      "aggregation_strategy": "boolean_and",
+      "children": [
+        "ae1bcf3d-a5fb-45d2-8d23-f946cf21b7e7"
+      ]
+    },
+    "558953cf-f6c6-4c68-b749-97a60c2d7e91": {
+      "node_id": "558953cf-f6c6-4c68-b749-97a60c2d7e91",
+      "node_type": "SequentialTestNode",
+      "name": "Web Accessibility Tests",
+      "description": "Sequential web accessibility validation",
+      "weight": 0.3,
+      "max_score": 100.0,
+      "pass_threshold": 70.0,
+      "tags": [],
+      "metadata": {},
+      "dependencies": [],
+      "aggregation_strategy": "weighted_average",
+      "children": [
+        "422033c2-57dd-434a-9d40-ea3286e4c9e6"
+      ]
+    },
+    "d57967df-4ce1-4428-af32-c029e23266bc": {
+      "node_id": "d57967df-4ce1-4428-af32-c029e23266bc",
+      "node_type": "CompositeTestNode",
+      "name": "Complete WebDev Assessment",
+      "description": "Comprehensive web development assignment assessment",
+      "weight": 1.0,
+      "max_score": 100.0,
+      "pass_threshold": 70.0,
+      "tags": [],
+      "metadata": {},
+      "dependencies": [],
+      "aggregation_strategy": "weighted_average",
+      "children": [
+        "a107847c-5e37-4281-ad86-dcf5db3b83c4",
+        "3c833644-70e1-470b-87c0-8d0fd5826a2b",
+        "558953cf-f6c6-4c68-b749-97a60c2d7e91"
+      ]
+    }
+  }
+}

@@ -1,0 +1,140 @@
+{
+  "name": "New Test Plan",
+  "description": "Created in editor",
+  "version": "1.0",
+  "author": "Test Editor",
+  "created_date": "2025-08-16T02:26:16.108404",
+  "modified_date": "2025-08-16T02:26:16.108404",
+  "metadata": {},
+  "root_nodes": [
+    "3af8d8b5-7170-44f2-a0c7-0406f74e7e86",
+    "53259b9d-0038-40c5-8e25-1195c814877c",
+    "530556a5-e174-4abc-9a08-007111039523"
+  ],
+  "nodes": {
+    "3af8d8b5-7170-44f2-a0c7-0406f74e7e86": {
+      "node_id": "3af8d8b5-7170-44f2-a0c7-0406f74e7e86",
+      "node_type": "AtomicTestNode",
+      "name": "WebContentNode",
+      "description": "Auto-generated WebContentTestNode",
+      "weight": 1.0,
+      "max_score": 10.0,
+      "pass_threshold": 70.0,
+      "tags": [],
+      "metadata": {},
+      "dependencies": []
+    },
+    "53259b9d-0038-40c5-8e25-1195c814877c": {
+      "node_id": "53259b9d-0038-40c5-8e25-1195c814877c",
+      "node_type": "CompositeTestNode",
+      "name": "Web Content Validation Suite",
+      "description": "Auto-generated Web Content Validation Suite template",
+      "weight": 1.0,
+      "max_score": 100.0,
+      "pass_threshold": 70.0,
+      "tags": [],
+      "metadata": {},
+      "dependencies": [],
+      "aggregation_strategy": "sum",
+      "children": [
+        "f1fb6fc1-c1ea-433e-816d-d02ed0a23aca"
+      ]
+    },
+    "f1fb6fc1-c1ea-433e-816d-d02ed0a23aca": {
+      "node_id": "f1fb6fc1-c1ea-433e-816d-d02ed0a23aca",
+      "node_type": "AtomicTestNode",
+      "name": "Default Test",
+      "description": "Part of Web Content Validation Suite",
+      "weight": 1.0,
+      "max_score": 5.0,
+      "pass_threshold": 70.0,
+      "tags": [],
+      "metadata": {},
+      "dependencies": []
+    },
+    "530556a5-e174-4abc-9a08-007111039523": {
+      "node_id": "530556a5-e174-4abc-9a08-007111039523",
+      "node_type": "CompositeTestNode",
+      "name": "Web Content Validation Suite",
+      "description": "Auto-generated Web Content Validation Suite template",
+      "weight": 1.0,
+      "max_score": 100.0,
+      "pass_threshold": 70.0,
+      "tags": [],
+      "metadata": {},
+      "dependencies": [],
+      "aggregation_strategy": "sum",
+      "children": [
+        "fd2d84e3-854c-4d63-9aa2-c496a0cfbfcd",
+        "506d9368-b051-4c73-86f1-77d62e07a2e3",
+        "8810a679-0c0f-47e7-b059-7f7bc0a19cb0"
+      ]
+    },
+    "fd2d84e3-854c-4d63-9aa2-c496a0cfbfcd": {
+      "node_id": "fd2d84e3-854c-4d63-9aa2-c496a0cfbfcd",
+      "node_type": "AtomicTestNode",
+      "name": "WebContentTestNode",
+      "description": "Part of Web Content Validation Suite",
+      "weight": 1.0,
+      "max_score": 5.0,
+      "pass_threshold": 70.0,
+      "tags": [],
+      "metadata": {},
+      "dependencies": []
+    },
+    "506d9368-b051-4c73-86f1-77d62e07a2e3": {
+      "node_id": "506d9368-b051-4c73-86f1-77d62e07a2e3",
+      "node_type": "AtomicTestNode",
+      "name": "HTMLValidationTestNode",
+      "description": "Part of Web Content Validation Suite",
+      "weight": 1.0,
+      "max_score": 5.0,
+      "pass_threshold": 70.0,
+      "tags": [],
+      "metadata": {},
+      "dependencies": []
+    },
+    "8810a679-0c0f-47e7-b059-7f7bc0a19cb0": {
+      "node_id": "8810a679-0c0f-47e7-b059-7f7bc0a19cb0",
+      "node_type": "AtomicTestNode",
+      "name": "RegexTestNode",
+      "description": "Part of Web Content Validation Suite",
+      "weight": 1.0,
+      "max_score": 5.0,
+      "pass_threshold": 70.0,
+      "tags": [],
+      "metadata": {},
+      "dependencies": []
+    }
+  },
+  "custom_edges": [
+    {
+      "from": "53259b9d-0038-40c5-8e25-1195c814877c",
+      "to": "3af8d8b5-7170-44f2-a0c7-0406f74e7e86"
+    },
+    {
+      "from": "530556a5-e174-4abc-9a08-007111039523",
+      "to": "53259b9d-0038-40c5-8e25-1195c814877c"
+    }
+  ],
+  "node_positions": {
+    "3af8d8b5-7170-44f2-a0c7-0406f74e7e86": {
+      "x": 260.0,
+      "y": 80,
+      "width": 160,
+      "height": 90
+    },
+    "53259b9d-0038-40c5-8e25-1195c814877c": {
+      "x": 520.0,
+      "y": 80,
+      "width": 160,
+      "height": 90
+    },
+    "530556a5-e174-4abc-9a08-007111039523": {
+      "x": 780.0,
+      "y": 80,
+      "width": 160,
+      "height": 90
+    }
+  }
+}

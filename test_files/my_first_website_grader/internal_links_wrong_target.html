@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Website - Wrong Target Attributes</title>
+    <!-- Internal links with target="_blank" - should fail same tab test -->
+</head>
+<body>
+    <h1>My Personal Website</h1>
+    
+    <p>Welcome to my website! Navigate around to see different pages.</p>
+    
+    <!-- Internal links with target="_blank" (wrong - should open in same tab) -->
+    <h2>Site Navigation:</h2>
+    <ul>
+        <li><a href="about.html" target="_blank">About Me</a></li>
+        <li><a href="projects.html" target="_blank">My Projects</a></li>
+        <li><a href="blog.html" target="_blank">My Blog</a></li>
+        <li><a href="contact.html" target="_blank">Contact Info</a></li>
+    </ul>
+    
+    <!-- More internal links with wrong target -->
+    <p>Check out my <a href="portfolio.html" target="_blank">portfolio</a> or read my 
+    <a href="resume.html" target="_blank">resume</a>.</p>
+    
+    <!-- External links (correct with target="_blank") -->
+    <h2>External Resources:</h2>
+    <ul>
+        <li><a href="https://github.com" target="_blank">GitHub</a></li>
+        <li><a href="https://stackoverflow.com" target="_blank">Stack Overflow</a></li>
+    </ul>
+    
+    <!-- More internal links with target="_blank" (incorrect) -->
+    <h2>More Pages:</h2>
+    <p>Visit my <a href="gallery.html" target="_blank">photo gallery</a> or 
+    <a href="links.html" target="_blank">favorite links</a> page.</p>
+    
+    <!-- Footer with internal links (also wrong target) -->
+    <hr>
+    <footer>
+        <p><a href="home.html" target="_blank">Home</a> | 
+        <a href="sitemap.html" target="_blank">Site Map</a> | 
+        <a href="privacy.html" target="_blank">Privacy Policy</a></p>
+    </footer>
+    
+    <!-- I made internal links open in new tabs, but they should open in the same tab! -->
+    
+</body>
+</html>

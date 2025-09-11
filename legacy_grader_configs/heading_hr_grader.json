@@ -1,0 +1,127 @@
+{
+  "name": "Heading HR Grader",
+  "description": "Batch grader for HTML files focusing on heading diversity and basic structure",
+  "version": "1.0",
+  "author": "Legacy Grader Migration",
+  "metadata": {
+    "max_score": 20,
+    "original_function": "heading_hr_grader"
+  },
+  "root_nodes": [
+    "heading_diversity_suite",
+    "required_elements_suite",
+    "basic_structure_suite"
+  ],
+  "nodes": {
+    "heading_diversity_suite": {
+      "node_id": "heading_diversity_suite",
+      "node_type": "CompositeTestNode",
+      "name": "Heading Diversity Suite",
+      "description": "Validates at least 3 different heading types",
+      "max_score": 5,
+      "aggregation_strategy": "weighted_average",
+      "children": [
+        "h1_exists_test",
+        "h2_exists_test",
+        "h3_exists_test"
+      ]
+    },
+    "h1_exists_test": {
+      "node_id": "h1_exists_test",
+      "node_type": "SingleTagExistsTestNode",
+      "name": "H1 Heading Test",
+      "description": "Validates existence of h1 heading",
+      "max_score": 1.67,
+      "tag_name": "h1"
+    },
+    "h2_exists_test": {
+      "node_id": "h2_exists_test",
+      "node_type": "SingleTagExistsTestNode",
+      "name": "H2 Heading Test",
+      "description": "Validates existence of h2 heading",
+      "max_score": 1.67,
+      "tag_name": "h2"
+    },
+    "h3_exists_test": {
+      "node_id": "h3_exists_test",
+      "node_type": "SingleTagExistsTestNode",
+      "name": "H3 Heading Test",
+      "description": "Validates existence of h3 heading",
+      "max_score": 1.66,
+      "tag_name": "h3"
+    },
+    "required_elements_suite": {
+      "node_id": "required_elements_suite",
+      "node_type": "CompositeTestNode",
+      "name": "Required Elements Suite",
+      "description": "Validates required HR and P elements",
+      "max_score": 10,
+      "aggregation_strategy": "weighted_average",
+      "children": [
+        "hr_test",
+        "p_test"
+      ]
+    },
+    "hr_test": {
+      "node_id": "hr_test",
+      "node_type": "SingleTagExistsTestNode",
+      "name": "Horizontal Rule Test",
+      "description": "Validates existence of horizontal rule",
+      "max_score": 5,
+      "tag_name": "hr"
+    },
+    "p_test": {
+      "node_id": "p_test",
+      "node_type": "SingleTagExistsTestNode",
+      "name": "Paragraph Test",
+      "description": "Validates existence of paragraph tag",
+      "max_score": 5,
+      "tag_name": "p"
+    },
+    "basic_structure_suite": {
+      "node_id": "basic_structure_suite",
+      "node_type": "CompositeTestNode",
+      "name": "Basic Structure Suite",
+      "description": "Validates basic HTML document structure",
+      "max_score": 5,
+      "aggregation_strategy": "weighted_average",
+      "children": [
+        "doctype_test",
+        "html_tag_test",
+        "head_tag_test",
+        "body_tag_test"
+      ]
+    },
+    "doctype_test": {
+      "node_id": "doctype_test",
+      "node_type": "DOCTYPETestNode",
+      "name": "DOCTYPE Test",
+      "description": "Validates HTML5 DOCTYPE declaration",
+      "max_score": 1.25
+    },
+    "html_tag_test": {
+      "node_id": "html_tag_test",
+      "node_type": "SingleTagExistsTestNode",
+      "name": "HTML Tag Test",
+      "description": "Validates existence of html tag",
+      "max_score": 1.25,
+      "tag_name": "html"
+    },
+    "head_tag_test": {
+      "node_id": "head_tag_test",
+      "node_type": "SingleTagExistsTestNode",
+      "name": "HEAD Tag Test",
+      "description": "Validates existence of head tag",
+      "max_score": 1.25,
+      "tag_name": "head"
+    },
+    "body_tag_test": {
+      "node_id": "body_tag_test",
+      "node_type": "SingleTagExistsTestNode",
+      "name": "BODY Tag Test",
+      "description": "Validates existence of body tag",
+      "max_score": 1.25,
+      "tag_name": "body"
+    }
+  }
+}

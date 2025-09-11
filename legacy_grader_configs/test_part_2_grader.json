@@ -1,0 +1,232 @@
+{
+  "name": "Test Part 2 Grader",
+  "description": "Comprehensive HTML test with advanced styling, tables, and content organization",
+  "version": "1.0",
+  "author": "Legacy Grader Migration",
+  "metadata": {
+    "max_score": 41,
+    "original_function": "test_part_2_grader"
+  },
+  "root_nodes": [
+    "url_fetch_node",
+    "theme_page_setup_suite",
+    "header_hyperlinks_suite",
+    "styled_table_suite",
+    "image_styles_suite",
+    "lists_hr_suite",
+    "concluding_paragraph_suite"
+  ],
+  "nodes": {
+    "url_fetch_node": {
+      "node_id": "url_fetch_node",
+      "node_type": "URLFetchTestNode",
+      "name": "URL Fetch Test",
+      "description": "Fetches URL content and makes it available",
+      "max_score": 0,
+      "url": "{{url}}"
+    },
+    "theme_page_setup_suite": {
+      "node_id": "theme_page_setup_suite",
+      "node_type": "CompositeTestNode",
+      "name": "Theme Selection & Page Setup Suite",
+      "description": "Validates theme selection and page setup",
+      "max_score": 4,
+      "aggregation_strategy": "weighted_average",
+      "children": [
+        "html5_doctype_test",
+        "title_test"
+      ]
+    },
+    "html5_doctype_test": {
+      "node_id": "html5_doctype_test",
+      "node_type": "DOCTYPETestNode",
+      "name": "HTML5 DOCTYPE Test",
+      "description": "Validates correct HTML5 doctype",
+      "max_score": 2
+    },
+    "title_test": {
+      "node_id": "title_test",
+      "node_type": "SingleTagExistsTestNode",
+      "name": "Title Tag Test",
+      "description": "Validates existence of title tag",
+      "max_score": 2,
+      "tag_name": "title"
+    },
+    "header_hyperlinks_suite": {
+      "node_id": "header_hyperlinks_suite",
+      "node_type": "CompositeTestNode",
+      "name": "Header with Hyperlinks Suite",
+      "description": "Validates header formatting and hyperlinks",
+      "max_score": 6,
+      "aggregation_strategy": "weighted_average",
+      "children": [
+        "headers_test",
+        "external_links_test"
+      ]
+    },
+    "headers_test": {
+      "node_id": "headers_test",
+      "node_type": "ElementCountTestNode",
+      "name": "Headers Test",
+      "description": "Validates proper header formatting (h1, h2, or h3)",
+      "max_score": 3,
+      "tag_name": "h1",
+      "count_type": "minimum",
+      "count_value": 1
+    },
+    "external_links_test": {
+      "node_id": "external_links_test",
+      "node_type": "LinkTargetTestNode",
+      "name": "External Links Test",
+      "description": "Validates hyperlinks that open in new tab",
+      "max_score": 3,
+      "target_value": "_blank",
+      "min_count": 2
+    },
+    "styled_table_suite": {
+      "node_id": "styled_table_suite",
+      "node_type": "CompositeTestNode",
+      "name": "Styled Table with Content Suite",
+      "description": "Validates table structure and styling",
+      "max_score": 10,
+      "aggregation_strategy": "weighted_average",
+      "children": [
+        "table_exists_test",
+        "table_rows_test",
+        "table_cells_test",
+        "table_styling_test"
+      ]
+    },
+    "table_exists_test": {
+      "node_id": "table_exists_test",
+      "node_type": "SingleTagExistsTestNode",
+      "name": "Table Exists Test",
+      "description": "Validates existence of table",
+      "max_score": 1,
+      "tag_name": "table"
+    },
+    "table_rows_test": {
+      "node_id": "table_rows_test",
+      "node_type": "TableRowCountTestNode",
+      "name": "Table Rows Test",
+      "description": "Validates table has at least 4 rows",
+      "max_score": 3,
+      "min_rows": 4,
+      "table_index": 0
+    },
+    "table_cells_test": {
+      "node_id": "table_cells_test",
+      "node_type": "ElementCountTestNode",
+      "name": "Table Cells Test",
+      "description": "Validates table has at least 12 cells",
+      "max_score": 3,
+      "tag_name": "td",
+      "count_type": "minimum",
+      "count_value": 12
+    },
+    "table_styling_test": {
+      "node_id": "table_styling_test",
+      "node_type": "InlineStyleTestNode",
+      "name": "Table Styling Test",
+      "description": "Validates table has necessary styling",
+      "max_score": 3,
+      "tag_name": "table",
+      "min_count": 1
+    },
+    "image_styles_suite": {
+      "node_id": "image_styles_suite",
+      "node_type": "CompositeTestNode",
+      "name": "Image with Styles Suite",
+      "description": "Validates image presence and styling",
+      "max_score": 6,
+      "aggregation_strategy": "weighted_average",
+      "children": [
+        "image_exists_test",
+        "image_styling_test"
+      ]
+    },
+    "image_exists_test": {
+      "node_id": "image_exists_test",
+      "node_type": "SingleTagExistsTestNode",
+      "name": "Image Exists Test",
+      "description": "Validates existence of image",
+      "max_score": 3,
+      "tag_name": "img"
+    },
+    "image_styling_test": {
+      "node_id": "image_styling_test",
+      "node_type": "InlineStyleTestNode",
+      "name": "Image Styling Test",
+      "description": "Validates image has required styling",
+      "max_score": 3,
+      "tag_name": "img",
+      "min_count": 1
+    },
+    "lists_hr_suite": {
+      "node_id": "lists_hr_suite",
+      "node_type": "CompositeTestNode",
+      "name": "Lists & Horizontal Rule Suite",
+      "description": "Validates lists and horizontal rule",
+      "max_score": 10,
+      "aggregation_strategy": "weighted_average",
+      "children": [
+        "ul_test",
+        "ol_test",
+        "hr_test"
+      ]
+    },
+    "ul_test": {
+      "node_id": "ul_test",
+      "node_type": "SingleTagExistsTestNode",
+      "name": "Unordered List Test",
+      "description": "Validates existence of unordered list",
+      "max_score": 2.5,
+      "tag_name": "ul"
+    },
+    "ol_test": {
+      "node_id": "ol_test",
+      "node_type": "SingleTagExistsTestNode",
+      "name": "Ordered List Test",
+      "description": "Validates existence of ordered list",
+      "max_score": 2.5,
+      "tag_name": "ol"
+    },
+    "hr_test": {
+      "node_id": "hr_test",
+      "node_type": "SingleTagExistsTestNode",
+      "name": "Horizontal Rule Test",
+      "description": "Validates horizontal rule for content separation",
+      "max_score": 5,
+      "tag_name": "hr"
+    },
+    "concluding_paragraph_suite": {
+      "node_id": "concluding_paragraph_suite",
+      "node_type": "CompositeTestNode",
+      "name": "Concluding Paragraph Suite",
+      "description": "Validates concluding paragraph with sufficient content",
+      "max_score": 5,
+      "aggregation_strategy": "weighted_average",
+      "children": [
+        "paragraph_exists_test",
+        "paragraph_length_test"
+      ]
+    },
+    "paragraph_exists_test": {
+      "node_id": "paragraph_exists_test",
+      "node_type": "SingleTagExistsTestNode",
+      "name": "Paragraph Exists Test",
+      "description": "Validates existence of paragraph",
+      "max_score": 2.5,
+      "tag_name": "p"
+    },
+    "paragraph_length_test": {
+      "node_id": "paragraph_length_test",
+      "node_type": "WordCountTestNode",
+      "name": "Paragraph Length Test",
+      "description": "Validates paragraph has at least 5 words",
+      "max_score": 2.5,
+      "tag_name": "p",
+      "min_words": 5
+    }
+  }
+}

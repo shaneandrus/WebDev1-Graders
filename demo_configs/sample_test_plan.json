@@ -1,0 +1,127 @@
+{
+  "name": "Sample WebDev Assignment Test",
+  "description": "A sample hierarchical test for web development assignments",
+  "version": "1.0",
+  "author": "Test Framework Demo",
+  "created_date": "2025-08-15T22:11:43.339140",
+  "modified_date": "2025-08-15T22:11:43.339140",
+  "metadata": {},
+  "root_nodes": [
+    "afbf5b35-adce-457f-980a-c2d179666910"
+  ],
+  "nodes": {
+    "8d1bbc68-8a7a-4b2e-aa86-b85938e4dfb4": {
+      "node_id": "8d1bbc68-8a7a-4b2e-aa86-b85938e4dfb4",
+      "node_type": "AtomicTestNode",
+      "name": "HTML Title Check",
+      "description": "Verify that HTML contains a title tag",
+      "weight": 1.0,
+      "max_score": 100.0,
+      "pass_threshold": 70.0,
+      "tags": [],
+      "metadata": {},
+      "dependencies": []
+    },
+    "297b9c31-af07-471d-933d-dbc8792a932d": {
+      "node_id": "297b9c31-af07-471d-933d-dbc8792a932d",
+      "node_type": "AtomicTestNode",
+      "name": "CSS Styling Check",
+      "description": "Verify that HTML contains CSS styling",
+      "weight": 1.0,
+      "max_score": 100.0,
+      "pass_threshold": 70.0,
+      "tags": [],
+      "metadata": {},
+      "dependencies": []
+    },
+    "c459b1de-7a20-4aa0-b3de-83fc70833a72": {
+      "node_id": "c459b1de-7a20-4aa0-b3de-83fc70833a72",
+      "node_type": "HTMLValidationTestNode",
+      "name": "HTML Structure Validation",
+      "description": "Validate basic HTML structure",
+      "weight": 1.0,
+      "max_score": 100.0,
+      "pass_threshold": 70.0,
+      "tags": [],
+      "metadata": {},
+      "dependencies": [],
+      "required_tags": [
+        "html",
+        "head",
+        "body"
+      ],
+      "forbidden_tags": [
+        "font",
+        "center"
+      ],
+      "required_attributes": {}
+    },
+    "45bc035c-cc83-431c-a1ca-8505a96d7be7": {
+      "node_id": "45bc035c-cc83-431c-a1ca-8505a96d7be7",
+      "node_type": "RegexTestNode",
+      "name": "Heading Tags Check",
+      "description": "Check for proper heading tag usage",
+      "weight": 1.0,
+      "max_score": 50.0,
+      "pass_threshold": 70.0,
+      "tags": [],
+      "metadata": {},
+      "dependencies": [],
+      "pattern": "<h[1-6][^>]*>.*?</h[1-6]>",
+      "content_key": "html_content",
+      "match_required": true,
+      "min_matches": 1
+    },
+    "d0dbed56-0861-43b0-b571-147ae8616703": {
+      "node_id": "d0dbed56-0861-43b0-b571-147ae8616703",
+      "node_type": "CompositeTestNode",
+      "name": "HTML Structure Tests",
+      "description": "Comprehensive HTML structure validation",
+      "weight": 0.7,
+      "max_score": 100.0,
+      "pass_threshold": 70.0,
+      "tags": [],
+      "metadata": {},
+      "dependencies": [],
+      "aggregation_strategy": "weighted_average",
+      "children": [
+        "8d1bbc68-8a7a-4b2e-aa86-b85938e4dfb4",
+        "c459b1de-7a20-4aa0-b3de-83fc70833a72",
+        "45bc035c-cc83-431c-a1ca-8505a96d7be7"
+      ]
+    },
+    "346fb401-a706-499b-8d41-6ed300c917c6": {
+      "node_id": "346fb401-a706-499b-8d41-6ed300c917c6",
+      "node_type": "CompositeTestNode",
+      "name": "CSS Styling Tests",
+      "description": "CSS and styling validation",
+      "weight": 0.3,
+      "max_score": 100.0,
+      "pass_threshold": 70.0,
+      "tags": [],
+      "metadata": {},
+      "dependencies": [],
+      "aggregation_strategy": "boolean_and",
+      "children": [
+        "297b9c31-af07-471d-933d-dbc8792a932d"
+      ]
+    },
+    "afbf5b35-adce-457f-980a-c2d179666910": {
+      "node_id": "afbf5b35-adce-457f-980a-c2d179666910",
+      "node_type": "CompositeTestNode",
+      "name": "Complete Assignment Test",
+      "description": "Full assignment evaluation",
+      "weight": 1.0,
+      "max_score": 100.0,
+      "pass_threshold": 70.0,
+      "tags": [],
+      "metadata": {},
+      "dependencies": [],
+      "aggregation_strategy": "weighted_average",
+      "children": [
+        "d0dbed56-0861-43b0-b571-147ae8616703",
+        "346fb401-a706-499b-8d41-6ed300c917c6"
+      ]
+    }
+  }
+}

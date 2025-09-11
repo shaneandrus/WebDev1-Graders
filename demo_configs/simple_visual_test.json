@@ -1,0 +1,128 @@
+{
+  "metadata": {
+    "name": "Simple Visual Test Plan",
+    "description": "A simple test plan for demonstrating the improved visualization",
+    "version": "1.0",
+    "author": "Hierarchical Test Framework",
+    "created_date": "2025-01-16",
+    "tags": ["demo", "visualization", "simple"]
+  },
+  "test_plan": {
+    "name": "Simple Visual Test Plan",
+    "description": "A simple test plan for demonstrating the improved visualization",
+    "root_nodes": ["root_test"],
+    "test_nodes": {
+      "root_test": {
+        "type": "CompositeTestNode",
+        "name": "Complete Website Test",
+        "description": "Tests all aspects of the website",
+        "max_score": 100.0,
+        "aggregation_strategy": "weighted_average",
+        "children": ["html_tests", "css_tests", "content_tests"],
+        "child_weights": {
+          "html_tests": 0.4,
+          "css_tests": 0.3,
+          "content_tests": 0.3
+        }
+      },
+      "html_tests": {
+        "type": "CompositeTestNode",
+        "name": "HTML Structure Tests",
+        "description": "Validates HTML structure and syntax",
+        "max_score": 100.0,
+        "aggregation_strategy": "average",
+        "children": ["html_validation", "title_check", "meta_tags"]
+      },
+      "css_tests": {
+        "type": "CompositeTestNode",
+        "name": "CSS Styling Tests",
+        "description": "Validates CSS styling and layout",
+        "max_score": 100.0,
+        "aggregation_strategy": "sum",
+        "children": ["css_validation", "responsive_design"]
+      },
+      "content_tests": {
+        "type": "CompositeTestNode",
+        "name": "Content Quality Tests",
+        "description": "Validates content quality and accessibility",
+        "max_score": 100.0,
+        "aggregation_strategy": "majority",
+        "children": ["text_content", "image_alt", "link_validation"]
+      },
+      "html_validation": {
+        "type": "HTMLValidationTestNode",
+        "name": "HTML Validation",
+        "description": "Validates HTML document structure",
+        "max_score": 30.0,
+        "required_tags": ["html", "head", "body", "title"],
+        "forbidden_tags": ["font", "center"],
+        "required_attributes": {
+          "html": ["lang"]
+        }
+      },
+      "title_check": {
+        "type": "RegexTestNode",
+        "name": "Title Check",
+        "description": "Checks for proper page title",
+        "max_score": 20.0,
+        "pattern": "<title>.*</title>",
+        "flags": ["IGNORECASE"],
+        "min_matches": 1,
+        "max_matches": 1
+      },
+      "meta_tags": {
+        "type": "HTMLValidationTestNode",
+        "name": "Meta Tags Check",
+        "description": "Validates meta tags",
+        "max_score": 15.0,
+        "required_tags": ["meta"],
+        "required_attributes": {
+          "meta": ["charset"]
+        }
+      },
+      "css_validation": {
+        "type": "RegexTestNode",
+        "name": "CSS Validation",
+        "description": "Checks for CSS styling",
+        "max_score": 40.0,
+        "pattern": "style\\s*=|<style>|<link.*\\.css",
+        "flags": ["IGNORECASE"],
+        "min_matches": 1
+      },
+      "responsive_design": {
+        "type": "RegexTestNode",
+        "name": "Responsive Design",
+        "description": "Checks for responsive design elements",
+        "max_score": 30.0,
+        "pattern": "viewport|media\\s*query|@media",
+        "flags": ["IGNORECASE"],
+        "min_matches": 1
+      },
+      "text_content": {
+        "type": "AtomicTestNode",
+        "name": "Text Content Check",
+        "description": "Validates text content quality",
+        "max_score": 25.0,
+        "test_function": "lambda context: {'passed': len(context.get('text_content', '')) > 100, 'score': min(25.0, len(context.get('text_content', '')) / 10), 'message': f'Text length: {len(context.get(\"text_content\", \"\"))} characters'}"
+      },
+      "image_alt": {
+        "type": "RegexTestNode",
+        "name": "Image Alt Text",
+        "description": "Checks for image alt attributes",
+        "max_score": 20.0,
+        "pattern": "<img[^>]*alt\\s*=\\s*[\"'][^\"']+[\"']",
+        "flags": ["IGNORECASE"],
+        "min_matches": 1
+      },
+      "link_validation": {
+        "type": "RegexTestNode",
+        "name": "Link Validation",
+        "description": "Validates link structure",
+        "max_score": 15.0,
+        "pattern": "<a[^>]*href\\s*=\\s*[\"'][^\"']+[\"']",
+        "flags": ["IGNORECASE"],
+        "min_matches": 1
+      }
+    }
+  }
+}

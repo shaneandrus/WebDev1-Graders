@@ -1,0 +1,176 @@
+{
+  "name": "Dungeon Grader",
+  "description": "Grades a dungeon map webpage with specific table requirements and styling",
+  "version": "1.0",
+  "author": "Legacy Grader Migration",
+  "metadata": {
+    "max_score": 40,
+    "original_function": "dungeon_grader"
+  },
+  "root_nodes": [
+    "url_fetch_node",
+    "first_table_suite",
+    "second_table_suite",
+    "heading_structure_suite"
+  ],
+  "nodes": {
+    "url_fetch_node": {
+      "node_id": "url_fetch_node",
+      "node_type": "URLFetchTestNode",
+      "name": "URL Fetch Test",
+      "description": "Fetches URL content and makes it available",
+      "max_score": 0,
+      "url": "{{url}}"
+    },
+    "first_table_suite": {
+      "node_id": "first_table_suite",
+      "node_type": "CompositeTestNode",
+      "name": "First Table - Dungeon Map Suite",
+      "description": "Validates the first table (dungeon map) requirements",
+      "max_score": 25,
+      "aggregation_strategy": "weighted_average",
+      "children": [
+        "first_table_structure_test",
+        "first_table_image_test",
+        "first_table_external_link_test",
+        "first_table_styling_test"
+      ]
+    },
+    "first_table_structure_test": {
+      "node_id": "first_table_structure_test",
+      "node_type": "CompositeTestNode",
+      "name": "First Table Structure Test",
+      "description": "Validates 5x5 table structure",
+      "max_score": 10,
+      "aggregation_strategy": "weighted_average",
+      "children": [
+        "first_table_exists_test",
+        "first_table_rows_test",
+        "first_table_columns_test"
+      ]
+    },
+    "first_table_exists_test": {
+      "node_id": "first_table_exists_test",
+      "node_type": "SingleTagExistsTestNode",
+      "name": "First Table Exists Test",
+      "description": "Validates existence of first table",
+      "max_score": 2,
+      "tag_name": "table"
+    },
+    "first_table_rows_test": {
+      "node_id": "first_table_rows_test",
+      "node_type": "TableRowCountTestNode",
+      "name": "First Table Rows Test",
+      "description": "Validates first table has at least 5 rows",
+      "max_score": 4,
+      "min_rows": 5,
+      "table_index": 0
+    },
+    "first_table_columns_test": {
+      "node_id": "first_table_columns_test",
+      "node_type": "TableColumnCountTestNode",
+      "name": "First Table Columns Test",
+      "description": "Validates first table has at least 5 columns",
+      "max_score": 4,
+      "min_cols": 5,
+      "table_index": 0
+    },
+    "first_table_image_test": {
+      "node_id": "first_table_image_test",
+      "node_type": "SingleTagExistsTestNode",
+      "name": "First Table Image Test",
+      "description": "Validates image inside first table",
+      "max_score": 5,
+      "tag_name": "img"
+    },
+    "first_table_external_link_test": {
+      "node_id": "first_table_external_link_test",
+      "node_type": "LinkTypeTestNode",
+      "name": "First Table External Link Test",
+      "description": "Validates external link in first table",
+      "max_score": 5,
+      "link_type": "external",
+      "min_count": 1
+    },
+    "first_table_styling_test": {
+      "node_id": "first_table_styling_test",
+      "node_type": "InlineStyleTestNode",
+      "name": "First Table Styling Test",
+      "description": "Validates background/font styling in first table",
+      "max_score": 5,
+      "tag_name": "table",
+      "min_count": 1
+    },
+    "second_table_suite": {
+      "node_id": "second_table_suite",
+      "node_type": "CompositeTestNode",
+      "name": "Second Table - Legend Suite",
+      "description": "Validates the second table (legend) requirements",
+      "max_score": 10,
+      "aggregation_strategy": "weighted_average",
+      "children": [
+        "second_table_structure_test",
+        "second_table_header_test"
+      ]
+    },
+    "second_table_structure_test": {
+      "node_id": "second_table_structure_test",
+      "node_type": "CompositeTestNode",
+      "name": "Second Table Structure Test",
+      "description": "Validates 6x2 table structure",
+      "max_score": 5,
+      "aggregation_strategy": "weighted_average",
+      "children": [
+        "second_table_rows_test",
+        "second_table_columns_test"
+      ]
+    },
+    "second_table_rows_test": {
+      "node_id": "second_table_rows_test",
+      "node_type": "TableRowCountTestNode",
+      "name": "Second Table Rows Test",
+      "description": "Validates second table has at least 6 rows",
+      "max_score": 2.5,
+      "min_rows": 6,
+      "table_index": 1
+    },
+    "second_table_columns_test": {
+      "node_id": "second_table_columns_test",
+      "node_type": "TableColumnCountTestNode",
+      "name": "Second Table Columns Test",
+      "description": "Validates second table has at least 2 columns",
+      "max_score": 2.5,
+      "min_cols": 2,
+      "table_index": 1
+    },
+    "second_table_header_test": {
+      "node_id": "second_table_header_test",
+      "node_type": "TableHeaderTestNode",
+      "name": "Second Table Header Test",
+      "description": "Validates second table has TH header row",
+      "max_score": 5,
+      "table_index": 1
+    },
+    "heading_structure_suite": {
+      "node_id": "heading_structure_suite",
+      "node_type": "CompositeTestNode",
+      "name": "Heading Structure Suite",
+      "description": "Validates heading before second table",
+      "max_score": 5,
+      "aggregation_strategy": "weighted_average",
+      "children": [
+        "heading_before_table_test"
+      ]
+    },
+    "heading_before_table_test": {
+      "node_id": "heading_before_table_test",
+      "node_type": "ElementCountTestNode",
+      "name": "Heading Before Table Test",
+      "description": "Validates heading before second table",
+      "max_score": 5,
+      "tag_name": "h1",
+      "count_type": "minimum",
+      "count_value": 1
+    }
+  }
+}

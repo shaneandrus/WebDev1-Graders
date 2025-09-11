@@ -1,0 +1,214 @@
+{
+  "name": "My Second Webpage Grader",
+  "description": "Grades an HTML page with focus on structure, content variety, images, and inline styling",
+  "version": "1.0",
+  "author": "Legacy Grader Migration",
+  "metadata": {
+    "max_score": 40,
+    "original_function": "grade_my_second_webpage"
+  },
+  "root_nodes": [
+    "url_fetch_node",
+    "file_structure_suite",
+    "html_content_suite",
+    "image_requirements_suite",
+    "inline_styles_suite"
+  ],
+  "nodes": {
+    "url_fetch_node": {
+      "node_id": "url_fetch_node",
+      "node_type": "URLFetchTestNode",
+      "name": "URL Fetch Test",
+      "description": "Fetches URL content and makes it available",
+      "max_score": 0.0,
+      "url": "{{url}}"
+    },
+    "file_structure_suite": {
+      "node_id": "file_structure_suite",
+      "node_type": "CompositeTestNode",
+      "name": "File Structure Suite",
+      "description": "Validates basic HTML document structure",
+      "max_score": 4.0,
+      "aggregation_strategy": "weighted_average",
+      "children": ["doctype_test", "html_tag_test", "head_tag_test", "body_tag_test"]
+    },
+    "doctype_test": {
+      "node_id": "doctype_test",
+      "node_type": "DOCTYPETestNode",
+      "name": "DOCTYPE Test",
+      "description": "Validates HTML5 DOCTYPE declaration",
+      "max_score": 1.0
+    },
+    "html_tag_test": {
+      "node_id": "html_tag_test",
+      "node_type": "SingleTagExistsTestNode",
+      "name": "HTML Tag Test",
+      "description": "Validates existence of html tag",
+      "max_score": 1.0,
+      "tag_name": "html"
+    },
+    "head_tag_test": {
+      "node_id": "head_tag_test",
+      "node_type": "SingleTagExistsTestNode",
+      "name": "HEAD Tag Test",
+      "description": "Validates existence of head tag",
+      "max_score": 1.0,
+      "tag_name": "head"
+    },
+    "body_tag_test": {
+      "node_id": "body_tag_test",
+      "node_type": "SingleTagExistsTestNode",
+      "name": "BODY Tag Test",
+      "description": "Validates existence of body tag",
+      "max_score": 1.0,
+      "tag_name": "body"
+    },
+    "html_content_suite": {
+      "node_id": "html_content_suite",
+      "node_type": "CompositeTestNode",
+      "name": "HTML Content Suite",
+      "description": "Validates required HTML content elements",
+      "max_score": 12.0,
+      "aggregation_strategy": "weighted_average",
+      "children": ["h1_test", "hr_test", "p_test", "smaller_headings_test", "ul_test", "ol_test"]
+    },
+    "h1_test": {
+      "node_id": "h1_test",
+      "node_type": "SingleTagExistsTestNode",
+      "name": "H1 Largest Heading Test",
+      "description": "Validates existence of h1 largest heading",
+      "max_score": 2.0,
+      "tag_name": "h1"
+    },
+    "hr_test": {
+      "node_id": "hr_test",
+      "node_type": "SingleTagExistsTestNode",
+      "name": "Horizontal Rule Test",
+      "description": "Validates existence of horizontal rule",
+      "max_score": 2.0,
+      "tag_name": "hr"
+    },
+    "p_test": {
+      "node_id": "p_test",
+      "node_type": "SingleTagExistsTestNode",
+      "name": "Paragraph Test",
+      "description": "Validates existence of paragraph",
+      "max_score": 2.0,
+      "tag_name": "p"
+    },
+    "smaller_headings_test": {
+      "node_id": "smaller_headings_test",
+      "node_type": "ElementCountTestNode",
+      "name": "Smaller Headings Test",
+      "description": "Validates at least 2 smaller headings (h2 or h3)",
+      "max_score": 2.0,
+      "tag_name": "h2",
+      "count_type": "minimum",
+      "count_value": 2
+    },
+    "ul_test": {
+      "node_id": "ul_test",
+      "node_type": "SingleTagExistsTestNode",
+      "name": "Unordered List Test",
+      "description": "Validates existence of unordered list",
+      "max_score": 2.0,
+      "tag_name": "ul"
+    },
+    "ol_test": {
+      "node_id": "ol_test",
+      "node_type": "SingleTagExistsTestNode",
+      "name": "Ordered List Test",
+      "description": "Validates existence of ordered list",
+      "max_score": 2.0,
+      "tag_name": "ol"
+    },
+    "image_requirements_suite": {
+      "node_id": "image_requirements_suite",
+      "node_type": "CompositeTestNode",
+      "name": "Image Requirements Suite",
+      "description": "Validates image requirements with alt attributes and specific images",
+      "max_score": 12.0,
+      "aggregation_strategy": "weighted_average",
+      "children": ["images_with_alt_test", "border_image_test", "youtube_logo_test"]
+    },
+    "images_with_alt_test": {
+      "node_id": "images_with_alt_test",
+      "node_type": "ElementCountTestNode",
+      "name": "Images with Alt Test",
+      "description": "Validates at least 3 images with alt attributes",
+      "max_score": 4.0,
+      "tag_name": "img",
+      "count_type": "minimum",
+      "count_value": 3
+    },
+    "border_image_test": {
+      "node_id": "border_image_test",
+      "node_type": "AttributePatternTestNode",
+      "name": "Border Image Test",
+      "description": "Validates presence of border image",
+      "max_score": 4.0,
+      "tag_name": "img",
+      "attribute_name": "src",
+      "pattern": ".*border.*"
+    },
+    "youtube_logo_test": {
+      "node_id": "youtube_logo_test",
+      "node_type": "AttributeValueTestNode",
+      "name": "YouTube Logo Test",
+      "description": "Validates YouTube logo with 80px width",
+      "max_score": 4.0,
+      "tag_name": "img",
+      "attribute_name": "width",
+      "expected_value": "80px"
+    },
+    "inline_styles_suite": {
+      "node_id": "inline_styles_suite",
+      "node_type": "CompositeTestNode",
+      "name": "Inline Styles Suite",
+      "description": "Validates inline styling requirements",
+      "max_score": 12.0,
+      "aggregation_strategy": "weighted_average",
+      "children": ["body_background_test", "heading_styles_test", "list_styles_test", "border_styles_test"]
+    },
+    "body_background_test": {
+      "node_id": "body_background_test",
+      "node_type": "InlineStyleTestNode",
+      "name": "Body Background Color Test",
+      "description": "Validates body has background color style",
+      "max_score": 3.0,
+      "tag_name": "body",
+      "style_property": "background-color",
+      "min_count": 1
+    },
+    "heading_styles_test": {
+      "node_id": "heading_styles_test",
+      "node_type": "InlineStyleTestNode",
+      "name": "Heading Styles Test",
+      "description": "Validates at least 3 headings have inline styles",
+      "max_score": 3.0,
+      "tag_name": "h1",
+      "style_property": "",
+      "min_count": 3
+    },
+    "list_styles_test": {
+      "node_id": "list_styles_test",
+      "node_type": "InlineStyleTestNode",
+      "name": "List Styles Test",
+      "description": "Validates lists have styles",
+      "max_score": 3.0,
+      "tag_name": "ul",
+      "style_property": "",
+      "min_count": 1
+    },
+    "border_styles_test": {
+      "node_id": "border_styles_test",
+      "node_type": "InlineStyleTestNode",
+      "name": "Border Styles Test",
+      "description": "Validates at least 2 elements use border property",
+      "max_score": 3.0,
+      "tag_name": "",
+      "style_property": "border",
+      "min_count": 2
+    }
+  }
+}

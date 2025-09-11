@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dungeon Map - Wrong Size</title>
+    <!-- Wrong table dimensions - should fail size requirements -->
+    <style>
+        table {
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        td {
+            border: 1px solid #333;
+            width: 40px;
+            height: 40px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <h1>My Dungeon Adventure</h1>
+    <h2>Exploration Map</h2>
+    
+    <!-- First table: Only 3x3 instead of required 5x5 -->
+    <h3>Dungeon Layout</h3>
+    <table>
+        <tr>
+            <td>█</td>
+            <td>█</td>
+            <td>█</td>
+        </tr>
+        <tr>
+            <td>█</td>
+            <td>S</td>
+            <td>█</td>
+        </tr>
+        <tr>
+            <td>█</td>
+            <td>█</td>
+            <td>█</td>
+        </tr>
+        <!-- This table is only 3x3, but the test requires 5x5! -->
+    </table>
+    
+    <!-- Image -->
+    <img src="small_dungeon.jpg" alt="A small dungeon room">
+    
+    <!-- External link -->
+    <p>Visit <a href="https://www.rpgguide.com" target="_blank">RPG Guide</a> for tips!</p>
+    
+    <!-- Second table: Also wrong size (2x4 instead of proper dimensions) -->
+    <h3>Items Found</h3>
+    <table>
+        <tr>
+            <td>Gold Coin</td>
+            <td>Magic Potion</td>
+            <td>Old Key</td>
+            <td>Scroll</td>
+        </tr>
+        <tr>
+            <td>5</td>
+            <td>2</td>
+            <td>1</td>
+            <td>3</td>
+        </tr>
+        <!-- This table doesn't meet the requirements either -->
+    </table>
+    
+    <h3>Game Rules</h3>
+    <p>Explore the dungeon and collect treasures. Watch out for traps and monsters!</p>
+    
+</body>
+</html>

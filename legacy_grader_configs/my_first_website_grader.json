@@ -1,0 +1,129 @@
+{
+  "name": "My First Website Grader",
+  "description": "Grades a multi-page website focusing on internal and external link validation",
+  "version": "1.0",
+  "author": "Legacy Grader Migration",
+  "metadata": {
+    "max_score": 20,
+    "original_function": "my_first_website_grader"
+  },
+  "root_nodes": [
+    "url_fetch_node",
+    "internal_links_suite",
+    "external_links_suite"
+  ],
+  "nodes": {
+    "url_fetch_node": {
+      "node_id": "url_fetch_node",
+      "node_type": "URLFetchTestNode",
+      "name": "URL Fetch Test",
+      "description": "Fetches URL content and makes it available",
+      "max_score": 0,
+      "url": "{{url}}"
+    },
+    "internal_links_suite": {
+      "node_id": "internal_links_suite",
+      "node_type": "CompositeTestNode",
+      "name": "Internal Links Suite",
+      "description": "Validates internal link connectivity and bi-directional linking",
+      "max_score": 13,
+      "aggregation_strategy": "weighted_average",
+      "children": [
+        "internal_links_exist_test",
+        "internal_links_same_tab_test",
+        "bidirectional_linking_test"
+      ]
+    },
+    "internal_links_exist_test": {
+      "node_id": "internal_links_exist_test",
+      "node_type": "LinkTypeTestNode",
+      "name": "Internal Links Exist Test",
+      "description": "Validates presence of internal links",
+      "max_score": 4,
+      "link_type": "internal",
+      "min_count": 1
+    },
+    "internal_links_same_tab_test": {
+      "node_id": "internal_links_same_tab_test",
+      "node_type": "CompositeTestNode",
+      "name": "Internal Links Same Tab Test",
+      "description": "Validates internal links open in same tab (no target='_blank')",
+      "max_score": 4,
+      "aggregation_strategy": "weighted_average",
+      "children": [
+        "internal_links_no_blank_target_test"
+      ]
+    },
+    "internal_links_no_blank_target_test": {
+      "node_id": "internal_links_no_blank_target_test",
+      "node_type": "AttributeValueTestNode",
+      "name": "Internal Links No Blank Target Test",
+      "description": "Validates internal links do not have target='_blank'",
+      "max_score": 4,
+      "tag_name": "a",
+      "attribute_name": "target",
+      "expected_value": ""
+    },
+    "bidirectional_linking_test": {
+      "node_id": "bidirectional_linking_test",
+      "node_type": "CompositeTestNode",
+      "name": "Bi-directional Linking Test",
+      "description": "Validates pages link to each other (bi-directional)",
+      "max_score": 5,
+      "aggregation_strategy": "weighted_average",
+      "children": [
+        "links_between_pages_test"
+      ]
+    },
+    "links_between_pages_test": {
+      "node_id": "links_between_pages_test",
+      "node_type": "LinkTypeTestNode",
+      "name": "Links Between Pages Test",
+      "description": "Validates links exist between pages",
+      "max_score": 5,
+      "link_type": "internal",
+      "min_count": 2
+    },
+    "external_links_suite": {
+      "node_id": "external_links_suite",
+      "node_type": "CompositeTestNode",
+      "name": "External Links Suite",
+      "description": "Validates external link presence and proper configuration",
+      "max_score": 7,
+      "aggregation_strategy": "weighted_average",
+      "children": [
+        "external_link_exists_test",
+        "external_link_new_tab_test",
+        "external_link_absolute_path_test"
+      ]
+    },
+    "external_link_exists_test": {
+      "node_id": "external_link_exists_test",
+      "node_type": "LinkTypeTestNode",
+      "name": "External Link Exists Test",
+      "description": "Validates presence of external links",
+      "max_score": 2,
+      "link_type": "external",
+      "min_count": 1
+    },
+    "external_link_new_tab_test": {
+      "node_id": "external_link_new_tab_test",
+      "node_type": "LinkTargetTestNode",
+      "name": "External Link New Tab Test",
+      "description": "Validates external links open in new tab",
+      "max_score": 3,
+      "target_value": "_blank",
+      "min_count": 1
+    },
+    "external_link_absolute_path_test": {
+      "node_id": "external_link_absolute_path_test",
+      "node_type": "AttributePatternTestNode",
+      "name": "External Link Absolute Path Test",
+      "description": "Validates external links use absolute paths (http/https)",
+      "max_score": 2,
+      "tag_name": "a",
+      "attribute_name": "href",
+      "pattern": "^https?://.*"
+    }
+  }
+}

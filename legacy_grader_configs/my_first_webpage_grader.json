@@ -1,0 +1,199 @@
+{
+  "name": "My First Webpage Grader",
+  "description": "Grades a basic HTML webpage about favorite cereal with specific content requirements",
+  "version": "1.0",
+  "author": "Legacy Grader Migration",
+  "metadata": {
+    "max_score": 40,
+    "original_function": "grade_my_first_webpage"
+  },
+  "root_nodes": [
+    "url_fetch_node",
+    "basic_structure_suite",
+    "content_elements_suite",
+    "unordered_list_suite",
+    "ordered_list_suite",
+    "image_validation_suite"
+  ],
+  "nodes": {
+    "url_fetch_node": {
+      "node_id": "url_fetch_node",
+      "node_type": "URLFetchTestNode",
+      "name": "URL Fetch Test",
+      "description": "Fetches URL content and makes it available",
+      "max_score": 3.0,
+      "url": "{{url}}"
+    },
+    "basic_structure_suite": {
+      "node_id": "basic_structure_suite",
+      "node_type": "CompositeTestNode",
+      "name": "Basic HTML Structure Suite",
+      "description": "Validates basic HTML document structure",
+      "max_score": 3.0,
+      "aggregation_strategy": "weighted_average",
+      "children": [
+        "doctype_test",
+        "html_tag_test",
+        "head_tag_test",
+        "body_tag_test"
+      ]
+    },
+    "doctype_test": {
+      "node_id": "doctype_test",
+      "node_type": "DOCTYPETestNode",
+      "name": "DOCTYPE Test",
+      "description": "Validates HTML5 DOCTYPE declaration",
+      "max_score": 0.75
+    },
+    "html_tag_test": {
+      "node_id": "html_tag_test",
+      "node_type": "SingleTagExistsTestNode",
+      "name": "HTML Tag Test",
+      "description": "Validates existence of html tag",
+      "max_score": 0.75,
+      "tag_name": "html"
+    },
+    "head_tag_test": {
+      "node_id": "head_tag_test",
+      "node_type": "SingleTagExistsTestNode",
+      "name": "HEAD Tag Test",
+      "description": "Validates existence of head tag",
+      "max_score": 0.75,
+      "tag_name": "head"
+    },
+    "body_tag_test": {
+      "node_id": "body_tag_test",
+      "node_type": "SingleTagExistsTestNode",
+      "name": "BODY Tag Test",
+      "description": "Validates existence of body tag",
+      "max_score": 0.75,
+      "tag_name": "body"
+    },
+    "content_elements_suite": {
+      "node_id": "content_elements_suite",
+      "node_type": "CompositeTestNode",
+      "name": "Content Elements Suite",
+      "description": "Validates required content elements",
+      "max_score": 6.0,
+      "aggregation_strategy": "weighted_average",
+      "children": [
+        "h1_test",
+        "hr_test",
+        "p_test"
+      ]
+    },
+    "h1_test": {
+      "node_id": "h1_test",
+      "node_type": "SingleTagExistsTestNode",
+      "name": "H1 Heading Test",
+      "description": "Validates existence of h1 heading for favorite cereal",
+      "max_score": 2.0,
+      "tag_name": "h1"
+    },
+    "hr_test": {
+      "node_id": "hr_test",
+      "node_type": "SingleTagExistsTestNode",
+      "name": "Horizontal Rule Test",
+      "description": "Validates existence of horizontal rule",
+      "max_score": 2.0,
+      "tag_name": "hr"
+    },
+    "p_test": {
+      "node_id": "p_test",
+      "node_type": "SingleTagExistsTestNode",
+      "name": "Paragraph Test",
+      "description": "Validates existence of paragraph describing cereal",
+      "max_score": 2.0,
+      "tag_name": "p"
+    },
+    "unordered_list_suite": {
+      "node_id": "unordered_list_suite",
+      "node_type": "CompositeTestNode",
+      "name": "Unordered List Suite",
+      "description": "Validates unordered list for cereal features",
+      "max_score": 4.0,
+      "aggregation_strategy": "weighted_average",
+      "children": [
+        "ul_exists_test",
+        "ul_items_test"
+      ]
+    },
+    "ul_exists_test": {
+      "node_id": "ul_exists_test",
+      "node_type": "SingleTagExistsTestNode",
+      "name": "UL Tag Test",
+      "description": "Validates existence of unordered list",
+      "max_score": 2.0,
+      "tag_name": "ul"
+    },
+    "ul_items_test": {
+      "node_id": "ul_items_test",
+      "node_type": "ElementCountTestNode",
+      "name": "UL Items Count Test",
+      "description": "Validates at least 3 list items in unordered list",
+      "max_score": 2.0,
+      "tag_name": "li",
+      "count_type": "minimum",
+      "count_value": 3
+    },
+    "ordered_list_suite": {
+      "node_id": "ordered_list_suite",
+      "node_type": "CompositeTestNode",
+      "name": "Ordered List Suite",
+      "description": "Validates ordered list for favorite cereals ranking",
+      "max_score": 4.0,
+      "aggregation_strategy": "weighted_average",
+      "children": [
+        "ol_exists_test",
+        "ol_items_test"
+      ]
+    },
+    "ol_exists_test": {
+      "node_id": "ol_exists_test",
+      "node_type": "SingleTagExistsTestNode",
+      "name": "OL Tag Test",
+      "description": "Validates existence of ordered list",
+      "max_score": 2.0,
+      "tag_name": "ol"
+    },
+    "ol_items_test": {
+      "node_id": "ol_items_test",
+      "node_type": "ElementCountTestNode",
+      "name": "OL Items Count Test",
+      "description": "Validates at least 3 list items in ordered list",
+      "max_score": 2.0,
+      "tag_name": "li",
+      "count_type": "minimum",
+      "count_value": 3
+    },
+    "image_validation_suite": {
+      "node_id": "image_validation_suite",
+      "node_type": "CompositeTestNode",
+      "name": "Image Validation Suite",
+      "description": "Validates image with alt attribute and heading",
+      "max_score": 4.0,
+      "aggregation_strategy": "weighted_average",
+      "children": [
+        "img_exists_test",
+        "img_alt_test"
+      ]
+    },
+    "img_exists_test": {
+      "node_id": "img_exists_test",
+      "node_type": "SingleTagExistsTestNode",
+      "name": "Image Tag Test",
+      "description": "Validates existence of image tag",
+      "max_score": 2.0,
+      "tag_name": "img"
+    },
+    "img_alt_test": {
+      "node_id": "img_alt_test",
+      "node_type": "AttributeExistsTestNode",
+      "name": "Image Alt Attribute Test",
+      "description": "Validates image has alt attribute",
+      "max_score": 2.0,
+      "tag_name": "img",
+      "attribute_name": "alt"
+    }
+  }
+}
